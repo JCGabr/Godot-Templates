@@ -14,27 +14,45 @@ var move_input: Vector2 = Vector2.ZERO
 
 var _local_grip: float = 1
 
-#region methods 
+var _vertical_velocity: Vector3 = Vector3.ZERO
+var _movement_velocity: Vector3 = Vector3.ZERO
+var _external_force_velocity: Vector3 = Vector3.ZERO
+
+#region public methods
+
+func apply_force(impulse: Vector3, multiplier: float = 1) -> void:
+	_external_force_velocity += impulse * multiplier
+
+#endregion
+
+#region private methods 
 
 func _gravity(delta: float) -> void:
 	if not body.is_on_floor():
-		body.velocity += body.get_gravity() * delta
+		_vertical_velocity += body.get_gravity() * delta
+	elif _vertical_velocity.y < 0:
+		_vertical_velocity.y = 0
 
 func _jump() -> void:
 	if body.is_on_floor() and Input.is_action_just_pressed("ui_accept"):
-		body.velocity.y = jump_force
+		_vertical_velocity.y += jump_force
 	
 func _move(delta: float) -> void:
 	var direction: Vector3 = Basis(Vector3.UP, forward_node.global_rotation.y) * Vector3(move_input.x, 0, move_input.y)
 
 	var target_vector: Vector3 = direction * max_speed
-	var horizontal_velocity: Vector3 = Vector3(body.velocity.x, 0, body.velocity.z)
+	var horizontal_velocity: Vector3 = Vector3(_movement_velocity.x, 0, _movement_velocity.z)
+	
 	if move_input.is_zero_approx():
 		horizontal_velocity = horizontal_velocity.move_toward(Vector3.ZERO, delta * deceleration * _local_grip)
 	else:
 		horizontal_velocity = horizontal_velocity.move_toward(target_vector, delta * acceleration * _local_grip)
-	body.velocity.x = horizontal_velocity.x
-	body.velocity.z = horizontal_velocity.z
+	
+	_movement_velocity.x = horizontal_velocity.x
+	_movement_velocity.z = horizontal_velocity.z
+
+func _external_forces(delta: float) -> void:
+	_external_force_velocity = _external_force_velocity.move_toward(Vector3.ZERO, delta * deceleration)
 
 #endregion
 
@@ -65,5 +83,9 @@ func _physics_process(delta: float) -> void:
 	_gravity(delta)
 	_jump()
 	_move(delta)
+	_external_forces(delta)
+	
+	var _velocity: Vector3 = _vertical_velocity + _movement_velocity + _external_force_velocity
+	body.velocity = _velocity
 	
 	body.move_and_slide()

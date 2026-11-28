@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://csdoiqhwrgr6l"]
+[gd_scene format=3 uid="uid://bat41xy86r3ef"]
 
-[ext_resource type="Script" uid="uid://d0noyoqingtmr" path="res://player/camera/camera.gd" id="1_kwjx2"]
+[ext_resource type="Script" uid="uid://bpv8cua2qrllc" path="res://player/camera/camera.gd" id="1_kwjx2"]
 
 [node name="Camera" type="Node3D" unique_id=811306496 node_paths=PackedStringArray("spring_arm")]
 script = ExtResource("1_kwjx2")
