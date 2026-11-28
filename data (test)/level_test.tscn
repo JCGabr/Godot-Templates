@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://ds2iufv4os43d"]
+
+[ext_resource type="Script" uid="uid://bx7acjysprcbv" path="res://data (test)/level_test.gd" id="1_lfrd6"]
+[ext_resource type="Script" uid="uid://d867psealfd8" path="res://player/enviroment_sensor/surface.gd" id="2_30k7c"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lfrd6"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_30k7c"]
+sky_material = SubResource("ProceduralSkyMaterial_lfrd6")
+
+[sub_resource type="Environment" id="Environment_rnv85"]
+background_mode = 2
+sky = SubResource("Sky_30k7c")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30k7c"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rnv85"]
+material = SubResource("StandardMaterial3D_30k7c")
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lfrd6"]
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lfrd6"]
+albedo_color = Color(0.21176471, 0, 0.12941177, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_75kqj"]
+material = SubResource("StandardMaterial3D_lfrd6")
+size = Vector3(10, 0.5, 10)
+
+[node name="LevelTest" type="Node3D" unique_id=731574667 node_paths=PackedStringArray("spawn")]
+script = ExtResource("1_lfrd6")
+spawn = NodePath("Spawn")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2020598947]
+environment = SubResource("Environment_rnv85")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2022530183]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Spawn" type="Node3D" parent="." unique_id=1654446380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62758005, 0)
+
+[node name="Suelo" type="StaticBody3D" parent="." unique_id=801786368 groups=["Surface"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75070226, 0)
+script = ExtResource("2_30k7c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Suelo" unique_id=884334752]
+mesh = SubResource("BoxMesh_rnv85")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Suelo" unique_id=433335274]
+shape = SubResource("BoxShape3D_lfrd6")
+
+[node name="Suelo2" type="StaticBody3D" parent="." unique_id=526991464 groups=["Surface"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75070226, 9.988649)
+script = ExtResource("2_30k7c")
+grip = 0.01
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Suelo2" unique_id=1680312874]
+mesh = SubResource("BoxMesh_75kqj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Suelo2" unique_id=1281228319]
+shape = SubResource("BoxShape3D_lfrd6")

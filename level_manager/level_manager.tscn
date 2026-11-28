@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bu43ckc1wyjiy"]
+
+[ext_resource type="Script" uid="uid://bi0p5wg2f63cs" path="res://level_manager/level_manager.gd" id="1_hpfqu"]
+
+[node name="LevelManager" type="Node" unique_id=52751547 node_paths=PackedStringArray("container")]
+script = ExtResource("1_hpfqu")
+container = NodePath("Container")
+levels_directory = "res://data (test)"
+
+[node name="Container" type="Node" parent="." unique_id=144692706]
