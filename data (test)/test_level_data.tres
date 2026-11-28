@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://dt8fts8xqbifo"]
 
 [ext_resource type="PackedScene" uid="uid://ds2iufv4os43d" path="res://data (test)/level_test.tscn" id="1_08phf"]
-[ext_resource type="PackedScene" uid="uid://brmliytlyhv86" path="res://player/player.tscn" id="1_o0l6e"]
+[ext_resource type="PackedScene" uid="uid://b876qgut84x6" path="res://player/player.tscn" id="1_o0l6e"]
 [ext_resource type="Script" uid="uid://cxme4y7phg2h3" path="res://level_manager/level_data.gd" id="2_o0l6e"]
 
 [resource]

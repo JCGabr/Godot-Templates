@@ -13,9 +13,6 @@ func _spawn_player() -> void:
 	spawn.add_child(player)
 
 func _process(_delta: float) -> void:
-	if player == null or not Input.is_action_just_pressed("w"):
-		return
-
-	var movement := player.get_node_or_null("Move")
-	if movement != null and movement.has_method("apply_force"):
-		movement.call("apply_force", Vector3(1, 1, 0), 10)
+	if Input.is_action_just_pressed("w"):
+		player.get_node("Move").apply_force(Vector3(1,1,0),10)
+		
