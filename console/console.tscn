@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://brrlvl6ms7oy6" path="res://console/console.gd" id="1_8lcvu"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sg4m6"]
+bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42x45"]
 bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
 border_width_bottom = 2
@@ -13,7 +16,7 @@ bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
 border_width_bottom = 2
 border_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
 
-[node name="Console" type="Control" unique_id=1254336863 node_paths=PackedStringArray("line_edit")]
+[node name="Console" type="Control" unique_id=1254336863 node_paths=PackedStringArray("line_edit", "logs")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,9 +24,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8lcvu")
-line_edit = NodePath("HBoxContainer/LineEdit")
+line_edit = NodePath("VBoxContainer/HBoxContainer/LineEdit")
+logs = NodePath("VBoxContainer/Panel/Logs")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=406494171]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2022472737]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -31,13 +35,31 @@ offset_bottom = 31.0
 grow_horizontal = 2
 theme_override_constants/separation = 0
 
-[node name="Panel" type="Panel" parent="HBoxContainer" unique_id=1342222022]
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=669513427]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sg4m6")
+
+[node name="Logs" type="VBoxContainer" parent="VBoxContainer/Panel" unique_id=762994631]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=406494171]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=1342222022]
 custom_maximum_size = Vector2(20, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_42x45")
 
-[node name="Label" type="Label" parent="HBoxContainer/Panel" unique_id=467572575]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Panel" unique_id=467572575]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -48,10 +70,10 @@ text = ">"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LineEdit" type="LineEdit" parent="HBoxContainer" unique_id=1136112621]
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=1136112621]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_p40m7")
 theme_override_styles/focus = SubResource("StyleBoxFlat_p40m7")
 
-[connection signal="text_submitted" from="HBoxContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="text_submitted" from="VBoxContainer/HBoxContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]
