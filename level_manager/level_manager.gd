@@ -25,7 +25,7 @@ func to_level(id: StringName) -> void:
 
 
 func load_level(id: StringName) -> Level:
-	var path: String = levels_directory.path_join("%s.tres" % id)
+	var path: String = levels_directory.path_join("%s_data.tres" % id)
 	if not ResourceLoader.exists(path):
 		push_error("[%s]: invalid level data path" % name)
 		return null
