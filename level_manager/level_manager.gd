@@ -11,21 +11,21 @@ func _ready() -> void:
 	assert(not levels_directory.is_empty(),"[%s]: invalid level directory" % name)
 
 
-func to_level(id: StringName) -> void: 
+func to_level(id: StringName) -> bool: 
 	var level: Level = load_level(id)
 	if level == null:
 		push_error("[%s]: invalid level" % name)
-		return
+		return false
 	
 	current_level = level
 	for child in container.get_children():
 		child.queue_free()
 	
 	container.add_child(current_level)
-
+	return true
 
 func load_level(id: StringName) -> Level:
-	var path: String = levels_directory.path_join("%s.tres" % id)
+	var path: String = levels_directory.path_join("%s_data.tres" % id)
 	if not ResourceLoader.exists(path):
 		push_error("[%s]: invalid level data path" % name)
 		return null

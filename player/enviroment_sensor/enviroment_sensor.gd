@@ -15,12 +15,13 @@ var ground_grip: float = 0.65:
 
 func _get_ground() -> void:
 	if not is_colliding():
-		return
+		ground_grip = 1
 	
 	for i in get_collision_count():
 		var collider: = get_collider(i)
 		if collider is Surface:
 			ground_grip = collider.grip
+	
 
 #endregion
 

@@ -58,7 +58,7 @@ shape = SubResource("BoxShape3D_lfrd6")
 [node name="Suelo2" type="StaticBody3D" parent="." unique_id=526991464 groups=["Surface"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75070226, 9.988649)
 script = ExtResource("2_30k7c")
-grip = 0.01
+grip = 0.35
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Suelo2" unique_id=1680312874]
 mesh = SubResource("BoxMesh_75kqj")
