@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b876qgut84x6"]
 
 [ext_resource type="Script" uid="uid://b6sqabhf57dgr" path="res://player/basic_movement/p_move.gd" id="1_lrdw3"]
+[ext_resource type="Script" uid="uid://dhak4xvaybg30" path="res://player/input_buffer/input_buffer.gd" id="1_yw30f"]
 [ext_resource type="PackedScene" uid="uid://h4r1vo223a54" path="res://player/enviroment_sensor/sensor.tscn" id="3_lrdw3"]
 [ext_resource type="PackedScene" uid="uid://bat41xy86r3ef" path="res://player/camera/camera.tscn" id="3_okbkg"]
 
@@ -16,15 +17,19 @@ shape = SubResource("CapsuleShape3D_kqu6x")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1752818015]
 mesh = SubResource("CapsuleMesh_75kqj")
 
-[node name="Move" type="Node" parent="." unique_id=1255082123 node_paths=PackedStringArray("body", "forward_node")]
+[node name="InputBuffer" type="Node" parent="." unique_id=521486758]
+script = ExtResource("1_yw30f")
+
+[node name="Move" type="Node" parent="." unique_id=1255082123 node_paths=PackedStringArray("input_buffer", "body", "forward_node")]
 script = ExtResource("1_lrdw3")
+input_buffer = NodePath("../InputBuffer")
 body = NodePath("..")
 forward_node = NodePath("../Camera")
 
 [node name="Camera" parent="." unique_id=811306496 instance=ExtResource("3_okbkg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="Sensor2" parent="." unique_id=510139609 instance=ExtResource("3_lrdw3")]
+[node name="Sensor" parent="." unique_id=510139609 instance=ExtResource("3_lrdw3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.89208853, 0)
 
-[connection signal="ground_grip_changed" from="Sensor2" to="Move" method="_on_grip_changed"]
+[connection signal="ground_grip_changed" from="Sensor" to="Move" method="_on_grip_changed"]

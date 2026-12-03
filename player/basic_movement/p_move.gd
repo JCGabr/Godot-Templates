@@ -1,10 +1,13 @@
 extends Node
 
-@export_category("Character")
+@export_group("Dependency")
+@export var input_buffer: InputBuffer
+
+@export_group("Character")
 @export var body: CharacterBody3D
 @export var forward_node: Node3D
 
-@export_category("Attributes")
+@export_group("Attributes")
 @export var max_speed: float = 5
 @export var acceleration: float = 25
 @export var deceleration: float = 10
@@ -34,7 +37,7 @@ func _gravity(delta: float) -> void:
 		_vertical_velocity.y = 0
 
 func _jump() -> void:
-	if body.is_on_floor() and Input.is_action_just_pressed("ui_accept"):
+	if body.is_on_floor() and input_buffer.has_action("space"):
 		_vertical_velocity.y += jump_force
 	
 func _move(delta: float) -> void:
@@ -65,6 +68,8 @@ func _on_grip_changed(value: float) -> void:
 
 func _ready() -> void:
 	assert(body != null, "[%s]: invalid body" % name)
+	assert(input_buffer != null, "[%s]: invalid input buffer" % name)
+	
 	
 	if max_speed <= 0:
 		push_warning("[%s]: max_speed is 0 or less" % name)
