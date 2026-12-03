@@ -29,7 +29,7 @@ forward_node = NodePath("../Camera")
 [node name="Camera" parent="." unique_id=811306496 instance=ExtResource("3_okbkg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="Sensor2" parent="." unique_id=510139609 instance=ExtResource("3_lrdw3")]
+[node name="Sensor" parent="." unique_id=510139609 instance=ExtResource("3_lrdw3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.89208853, 0)
 
-[connection signal="ground_grip_changed" from="Sensor2" to="Move" method="_on_grip_changed"]
+[connection signal="ground_grip_changed" from="Sensor" to="Move" method="_on_grip_changed"]
