@@ -4,7 +4,7 @@ class_name InventoryModule
 @export var inventory: Array[Item]
 @export var max_slots_inventory: int = 10
 
-func set_item(item: Item, index: int = -1) -> Ability:
+func set_item(item: Item, index: int = -1) -> Item:
 	if index == -1:
 		for i in range(max_slots_inventory):
 			if inventory[i] == null:
@@ -15,7 +15,7 @@ func set_item(item: Item, index: int = -1) -> Ability:
 		return item
 	
 	if inventory[index] != null:
-		var to_return: Ability = inventory[index]
+		var to_return: Item = inventory[index]
 		inventory[index] = item
 		return to_return
 	
