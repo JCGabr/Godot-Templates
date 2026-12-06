@@ -1,4 +1,5 @@
 extends ShapeCast3D
+class_name EnviromentHandler
 
 signal ground_grip_changed(value: float)
 

@@ -5,9 +5,14 @@ class_name InputBuffer
 
 var _buffer: Dictionary[String, float]
 
-func _capture_space() -> void:
+func _capture() -> void:
 	if Input.is_action_just_pressed("space"):
 		_buffer["space"] = Time.get_ticks_msec() / 1000.0
+	
+	for i in range(5):
+		var key: String = "%s" % [i+1]
+		if Input.is_action_just_pressed(key):
+			_buffer[key] = Time.get_ticks_msec() / 1000.0
 
 func has_action(action: String) -> bool:
 	if not _buffer.has(action):
@@ -20,4 +25,4 @@ func has_action(action: String) -> bool:
 		return true
 
 func _process(_delta: float) -> void:
-	_capture_space()
+	_capture()

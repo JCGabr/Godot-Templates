@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://h4r1vo223a54"]
+
+[ext_resource type="Script" uid="uid://d0quoa465upht" path="res://player/enviroment_sensor/enviroment_handler.gd" id="1_g24wp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lrdw3"]
+size = Vector3(1, 0.25, 1)
+
+[node name="EnviromentHandler" type="ShapeCast3D" unique_id=510139609]
+shape = SubResource("BoxShape3D_lrdw3")
+target_position = Vector3(0, 0, 0)
+script = ExtResource("1_g24wp")
