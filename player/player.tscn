@@ -11,8 +11,11 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_75kqj"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1692311611]
+[node name="Player" type="CharacterBody3D" unique_id=1692311611 node_paths=PackedStringArray("player_camera", "move_handler", "ability_handler")]
 script = ExtResource("1_g6k8r")
+player_camera = NodePath("PlayerCamera")
+move_handler = NodePath("MoveHandler")
+ability_handler = NodePath("AbilityHandler")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=485520564]
 shape = SubResource("CapsuleShape3D_kqu6x")
@@ -23,7 +26,7 @@ mesh = SubResource("CapsuleMesh_75kqj")
 [node name="InputBuffer" type="Node" parent="." unique_id=521486758]
 script = ExtResource("1_yw30f")
 
-[node name="Move" type="Node" parent="." unique_id=1255082123 node_paths=PackedStringArray("input_buffer", "body", "forward_node")]
+[node name="MoveHandler" type="Node" parent="." unique_id=1255082123 node_paths=PackedStringArray("input_buffer", "body", "forward_node")]
 script = ExtResource("1_lrdw3")
 input_buffer = NodePath("../InputBuffer")
 body = NodePath("..")
@@ -40,4 +43,4 @@ script = ExtResource("5_qjkh3")
 input_buffer = NodePath("../InputBuffer")
 player = NodePath("..")
 
-[connection signal="ground_grip_changed" from="EnviromentHandler" to="Move" method="_on_grip_changed"]
+[connection signal="ground_grip_changed" from="EnviromentHandler" to="MoveHandler" method="_on_grip_changed"]
