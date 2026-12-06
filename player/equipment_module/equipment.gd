@@ -1,4 +1,4 @@
-extends Resource
+extends Item
 class_name Equipment
 
 enum Type{

@@ -1,5 +1,5 @@
 @abstract
-extends Resource
+extends Item
 class_name Ability
 
 @export var cooldown: float

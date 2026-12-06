@@ -29,7 +29,6 @@ func set_ability(ability: Ability, index: int = -1) -> Ability:
 
 func _ready() -> void:
 	abilities.resize(max_abilities)
-	set_ability(Dash.new())
 
 func _process(_delta: float) -> void:
 	for i in range(5):
