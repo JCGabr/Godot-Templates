@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bx7acjysprcbv" path="res://data (test)/levels/level_test.gd" id="1_lfrd6"]
 [ext_resource type="Resource" uid="uid://csg2rguxf1tni" path="res://data (test)/levels/level_test_data.tres" id="2_3a44j"]
-[ext_resource type="Script" uid="uid://d867psealfd8" path="res://player/enviroment_sensor/surface.gd" id="2_30k7c"]
+[ext_resource type="Script" uid="uid://d867psealfd8" path="res://player/enviroment_module/surface.gd" id="2_30k7c"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lfrd6"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

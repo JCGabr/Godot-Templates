@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://h4r1vo223a54"]
 
-[ext_resource type="Script" uid="uid://d0quoa465upht" path="res://player/enviroment_sensor/enviroment_handler.gd" id="1_g24wp"]
+[ext_resource type="Script" uid="uid://d0quoa465upht" path="res://player/enviroment_module/enviroment_module.gd" id="1_g24wp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lrdw3"]
 size = Vector3(1, 0.25, 1)

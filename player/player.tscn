@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://b876qgut84x6"]
 
 [ext_resource type="Script" uid="uid://o7y011fed4e1" path="res://player/player.gd" id="1_g6k8r"]
-[ext_resource type="Script" uid="uid://b6sqabhf57dgr" path="res://player/basic_movement/movement_module.gd" id="1_lrdw3"]
-[ext_resource type="Script" uid="uid://dhak4xvaybg30" path="res://player/input_buffer/input_buffer_module.gd" id="1_yw30f"]
-[ext_resource type="PackedScene" uid="uid://h4r1vo223a54" path="res://player/enviroment_sensor/enviroment_handler.tscn" id="3_lrdw3"]
-[ext_resource type="PackedScene" uid="uid://bat41xy86r3ef" path="res://player/camera/camera_module.tscn" id="3_okbkg"]
-[ext_resource type="Script" uid="uid://blpigm84y3vjn" path="res://player/ability_handler/ability_module.gd" id="5_qjkh3"]
+[ext_resource type="Script" uid="uid://b6sqabhf57dgr" path="res://player/movement_module/movement_module.gd" id="1_lrdw3"]
+[ext_resource type="Script" uid="uid://dhak4xvaybg30" path="res://player/input_buffer_module/input_buffer_module.gd" id="1_yw30f"]
+[ext_resource type="PackedScene" uid="uid://h4r1vo223a54" path="res://player/enviroment_module/enviroment_module.tscn" id="3_lrdw3"]
+[ext_resource type="PackedScene" uid="uid://bat41xy86r3ef" path="res://player/camera_module/camera_module.tscn" id="3_okbkg"]
+[ext_resource type="Script" uid="uid://blpigm84y3vjn" path="res://player/ability_module/ability_module.gd" id="5_qjkh3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
 
@@ -26,10 +26,6 @@ script = ExtResource("1_yw30f")
 
 [node name="MovementModule" type="Node" parent="." unique_id=1255082123 node_paths=PackedStringArray("input_buffer", "body", "forward_node")]
 script = ExtResource("1_lrdw3")
-max_speed = null
-acceleration = null
-deceleration = null
-jump_force = null
 input_buffer = NodePath("../InputBufferModule")
 body = NodePath("..")
 forward_node = NodePath("../CameraModule")
