@@ -1,5 +1,5 @@
 extends Ability
-class_name DashData
+class_name Dash
 
 func active(player: Player) -> void: 
-	pass
+	print("dashing")

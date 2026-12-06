@@ -7,21 +7,27 @@ class_name AbilityHandler
 var max_abilities: int = 5
 var abilities: Array[Ability]
 
-func set_ability(index: int, ability_data: Ability) -> Ability:
+func set_ability(ability: Ability, index: int = -1) -> Ability:
+	if index == -1:
+		for i in range(max_abilities):
+			if abilities[i] == null:
+				abilities[i] = ability
+				return null
+		
 	if index >= abilities.size() or index <= 0:
-		return ability_data
+		return ability
 	
 	if abilities[index] != null:
 		var to_return: Ability = abilities[index]
-		abilities[index] = ability_data
+		abilities[index] = ability
 		return to_return
 	
-	abilities[index] = ability_data
+	abilities[index] = ability
 	return null
 
 func _ready() -> void:
 	abilities.resize(max_abilities)
-
+	
 func _process(_delta: float) -> void:
 	for i in range(5):
 		var key: String = "%s" % [i+1]
