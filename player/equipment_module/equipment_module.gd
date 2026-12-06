@@ -1,6 +1,8 @@
 extends Node
 class_name EquipmentModule
 
+signal stats_changed(stats: Dictionary)
+
 var head: Equipment
 var shoulder: Equipment
 var chest: Equipment
@@ -39,6 +41,7 @@ func set_equipment(equipment: Equipment) -> Equipment:
 	
 	add_stats(equipment)
 	remove_stats(previous)
+	stats_changed.emit(stats)
 	return previous
 
 func add_stats(equipment: Equipment) -> void:
