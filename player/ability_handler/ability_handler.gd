@@ -5,14 +5,14 @@ class_name AbilityHandler
 @export var player: Player
 
 var max_abilities: int = 5
-var abilities: Array[AbilityData]
+var abilities: Array[Ability]
 
-func set_ability(index: int, ability_data: AbilityData) -> AbilityData:
+func set_ability(index: int, ability_data: Ability) -> Ability:
 	if index >= abilities.size() or index <= 0:
 		return ability_data
 	
 	if abilities[index] != null:
-		var to_return: AbilityData = abilities[index]
+		var to_return: Ability = abilities[index]
 		abilities[index] = ability_data
 		return to_return
 	

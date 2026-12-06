@@ -1,7 +1,7 @@
 @abstract
 extends Resource
-class_name AbilityData
+class_name Ability
 
 @export var cooldown: float
 
-@abstract func active(player: Node) -> void
+@abstract func active(player: Player) -> void

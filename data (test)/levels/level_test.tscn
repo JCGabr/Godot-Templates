@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ds2iufv4os43d"]
 
-[ext_resource type="Script" uid="uid://bx7acjysprcbv" path="res://data (test)/level_test.gd" id="1_lfrd6"]
+[ext_resource type="Script" uid="uid://bx7acjysprcbv" path="res://data (test)/levels/level_test.gd" id="1_lfrd6"]
 [ext_resource type="Script" uid="uid://d867psealfd8" path="res://player/enviroment_sensor/surface.gd" id="2_30k7c"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lfrd6"]
