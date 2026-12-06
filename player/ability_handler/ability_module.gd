@@ -12,6 +12,7 @@ func set_ability(ability: Ability, index: int = -1) -> Ability:
 		for i in range(max_abilities):
 			if abilities[i] == null:
 				abilities[i] = ability
+				ability.set_up(player)
 				return null
 		
 	if index >= abilities.size() or index <= 0:
@@ -23,13 +24,15 @@ func set_ability(ability: Ability, index: int = -1) -> Ability:
 		return to_return
 	
 	abilities[index] = ability
+	ability.set_up(player)
 	return null
 
 func _ready() -> void:
 	abilities.resize(max_abilities)
+	set_ability(Dash.new())
 
 func _process(_delta: float) -> void:
 	for i in range(5):
 		var key: String = "%s" % [i+1]
 		if input_buffer.has_action(key) and abilities[i] != null:
-			abilities[i].active(player)
+			abilities[i].active()

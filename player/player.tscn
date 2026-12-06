@@ -13,7 +13,7 @@
 
 [node name="Player" type="CharacterBody3D" unique_id=1692311611 node_paths=PackedStringArray("modules")]
 script = ExtResource("1_g6k8r")
-modules = NodePath("Modules")
+modules = [NodePath("InputBufferModule"), NodePath("MovementModule"), NodePath("CameraModule"), NodePath("EnviromentModule"), NodePath("AbilityModule")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=485520564]
 shape = SubResource("CapsuleShape3D_kqu6x")
@@ -21,30 +21,28 @@ shape = SubResource("CapsuleShape3D_kqu6x")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1752818015]
 mesh = SubResource("CapsuleMesh_75kqj")
 
-[node name="Modules" type="Node" parent="." unique_id=2052484708]
-
-[node name="InputBufferModule" type="Node" parent="Modules" unique_id=521486758]
+[node name="InputBufferModule" type="Node" parent="." unique_id=521486758]
 script = ExtResource("1_yw30f")
 
-[node name="MovementModule" type="Node" parent="Modules" unique_id=1255082123 node_paths=PackedStringArray("input_buffer", "body", "forward_node")]
+[node name="MovementModule" type="Node" parent="." unique_id=1255082123 node_paths=PackedStringArray("input_buffer", "body", "forward_node")]
 script = ExtResource("1_lrdw3")
 max_speed = null
 acceleration = null
 deceleration = null
 jump_force = null
 input_buffer = NodePath("../InputBufferModule")
-body = NodePath("../..")
+body = NodePath("..")
 forward_node = NodePath("../CameraModule")
 
-[node name="CameraModule" parent="Modules" unique_id=811306496 instance=ExtResource("3_okbkg")]
+[node name="CameraModule" parent="." unique_id=811306496 instance=ExtResource("3_okbkg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="EnviromentModule" parent="Modules" unique_id=510139609 instance=ExtResource("3_lrdw3")]
+[node name="EnviromentModule" parent="." unique_id=510139609 instance=ExtResource("3_lrdw3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.89208853, 0)
 
-[node name="AbilityModule" type="Node" parent="Modules" unique_id=996179008 node_paths=PackedStringArray("input_buffer", "player")]
+[node name="AbilityModule" type="Node" parent="." unique_id=996179008 node_paths=PackedStringArray("input_buffer", "player")]
 script = ExtResource("5_qjkh3")
 input_buffer = NodePath("../InputBufferModule")
-player = NodePath("../..")
+player = NodePath("..")
 
-[connection signal="ground_grip_changed" from="Modules/EnviromentModule" to="Modules/MovementModule" method="_on_grip_changed"]
+[connection signal="ground_grip_changed" from="EnviromentModule" to="MovementModule" method="_on_grip_changed"]

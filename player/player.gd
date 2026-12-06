@@ -1,4 +1,4 @@
 extends CharacterBody3D
 class_name Player
 
-@export var modules: Node
+@export var modules: Array[Node]
