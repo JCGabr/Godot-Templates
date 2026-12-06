@@ -1,5 +1,5 @@
 extends Node3D
-#class_name Camera
+class_name CameraModule
 
 @export var spring_arm: SpringArm3D
 

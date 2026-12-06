@@ -25,20 +25,19 @@ func to_level(id: StringName) -> bool:
 	return true
 
 func load_level(id: StringName) -> Level:
-	var path: String = levels_directory.path_join("%s_data.tres" % id)
+	var path: String = levels_directory.path_join("%s.tscn" % id)
 	if not ResourceLoader.exists(path):
-		push_error("[%s]: invalid level data path" % name)
+		push_error("[%s]: invalid level path" % name)
 		return null
 	
-	var level_resource: LevelData = load(path) as LevelData
-	if level_resource == null or level_resource.scene == null or not level_resource.scene.can_instantiate():
-		push_error("[%s]: invalid level data" % name)
+	var scene: PackedScene = load(path) as PackedScene
+	if scene == null:
+		push_error("[%s]: invalid level scene" % name)
 		return null
 	
-	var level: Level = level_resource.scene.instantiate() as Level
+	var level: Level = scene.instantiate() as Level
 	if level == null:
 		push_error("[%s]: invalid level" % name)
 		return null
 	
-	level.setup(level_resource)
 	return level

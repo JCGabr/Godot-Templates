@@ -5,6 +5,6 @@
 [node name="LevelManager" type="Node" unique_id=52751547 node_paths=PackedStringArray("container")]
 script = ExtResource("1_hpfqu")
 container = NodePath("Container")
-levels_directory = "res://data (test)"
+levels_directory = "res://data (test)/levels"
 
 [node name="Container" type="Node" parent="." unique_id=144692706]

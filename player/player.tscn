@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://b876qgut84x6"]
 
-[ext_resource type="Script" uid="uid://b6sqabhf57dgr" path="res://player/basic_movement/p_move.gd" id="1_lrdw3"]
-[ext_resource type="Script" uid="uid://dhak4xvaybg30" path="res://player/input_buffer/input_buffer.gd" id="1_yw30f"]
-[ext_resource type="PackedScene" uid="uid://h4r1vo223a54" path="res://player/enviroment_sensor/sensor.tscn" id="3_lrdw3"]
-[ext_resource type="PackedScene" uid="uid://bat41xy86r3ef" path="res://player/camera/camera.tscn" id="3_okbkg"]
+[ext_resource type="Script" uid="uid://o7y011fed4e1" path="res://player/player.gd" id="1_g6k8r"]
+[ext_resource type="Script" uid="uid://b6sqabhf57dgr" path="res://player/basic_movement/movement_module.gd" id="1_lrdw3"]
+[ext_resource type="Script" uid="uid://dhak4xvaybg30" path="res://player/input_buffer/input_buffer_module.gd" id="1_yw30f"]
+[ext_resource type="PackedScene" uid="uid://h4r1vo223a54" path="res://player/enviroment_sensor/enviroment_handler.tscn" id="3_lrdw3"]
+[ext_resource type="PackedScene" uid="uid://bat41xy86r3ef" path="res://player/camera/camera_module.tscn" id="3_okbkg"]
+[ext_resource type="Script" uid="uid://blpigm84y3vjn" path="res://player/ability_handler/ability_module.gd" id="5_qjkh3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_75kqj"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1692311611]
+[node name="Player" type="CharacterBody3D" unique_id=1692311611 node_paths=PackedStringArray("modules")]
+script = ExtResource("1_g6k8r")
+modules = [NodePath("InputBufferModule"), NodePath("MovementModule"), NodePath("CameraModule"), NodePath("EnviromentModule"), NodePath("AbilityModule")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=485520564]
 shape = SubResource("CapsuleShape3D_kqu6x")
@@ -17,19 +21,28 @@ shape = SubResource("CapsuleShape3D_kqu6x")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1752818015]
 mesh = SubResource("CapsuleMesh_75kqj")
 
-[node name="InputBuffer" type="Node" parent="." unique_id=521486758]
+[node name="InputBufferModule" type="Node" parent="." unique_id=521486758]
 script = ExtResource("1_yw30f")
 
-[node name="Move" type="Node" parent="." unique_id=1255082123 node_paths=PackedStringArray("input_buffer", "body", "forward_node")]
+[node name="MovementModule" type="Node" parent="." unique_id=1255082123 node_paths=PackedStringArray("input_buffer", "body", "forward_node")]
 script = ExtResource("1_lrdw3")
-input_buffer = NodePath("../InputBuffer")
+max_speed = null
+acceleration = null
+deceleration = null
+jump_force = null
+input_buffer = NodePath("../InputBufferModule")
 body = NodePath("..")
-forward_node = NodePath("../Camera")
+forward_node = NodePath("../CameraModule")
 
-[node name="Camera" parent="." unique_id=811306496 instance=ExtResource("3_okbkg")]
+[node name="CameraModule" parent="." unique_id=811306496 instance=ExtResource("3_okbkg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="Sensor" parent="." unique_id=510139609 instance=ExtResource("3_lrdw3")]
+[node name="EnviromentModule" parent="." unique_id=510139609 instance=ExtResource("3_lrdw3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.89208853, 0)
 
-[connection signal="ground_grip_changed" from="Sensor" to="Move" method="_on_grip_changed"]
+[node name="AbilityModule" type="Node" parent="." unique_id=996179008 node_paths=PackedStringArray("input_buffer", "player")]
+script = ExtResource("5_qjkh3")
+input_buffer = NodePath("../InputBufferModule")
+player = NodePath("..")
+
+[connection signal="ground_grip_changed" from="EnviromentModule" to="MovementModule" method="_on_grip_changed"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ds2iufv4os43d"]
 
-[ext_resource type="Script" uid="uid://bx7acjysprcbv" path="res://data (test)/level_test.gd" id="1_lfrd6"]
+[ext_resource type="Script" uid="uid://bx7acjysprcbv" path="res://data (test)/levels/level_test.gd" id="1_lfrd6"]
+[ext_resource type="Resource" uid="uid://csg2rguxf1tni" path="res://data (test)/levels/level_test_data.tres" id="2_3a44j"]
 [ext_resource type="Script" uid="uid://d867psealfd8" path="res://player/enviroment_sensor/surface.gd" id="2_30k7c"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lfrd6"]
@@ -34,6 +35,7 @@ size = Vector3(10, 0.5, 10)
 [node name="LevelTest" type="Node3D" unique_id=731574667 node_paths=PackedStringArray("spawn")]
 script = ExtResource("1_lfrd6")
 spawn = NodePath("Spawn")
+data = ExtResource("2_3a44j")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2020598947]
 environment = SubResource("Environment_rnv85")
