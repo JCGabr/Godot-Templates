@@ -10,5 +10,5 @@ enum Type{
 	FEET
 };
 
-var type: Type
-var stats: Dictionary
+@export var type: Type
+@export var stats: Dictionary
