@@ -17,6 +17,9 @@ class_name MovementModule
 var move_input: Vector2 = Vector2.ZERO
 
 var _local_grip: float = 1
+var _bonus_speed: float = 0
+var _bonus_acceleration: float = 0
+var _bonus_deceleration: float = 0
 
 var _vertical_velocity: Vector3 = Vector3.ZERO
 var _movement_velocity: Vector3 = Vector3.ZERO
@@ -44,19 +47,19 @@ func _jump() -> void:
 func _move(delta: float) -> void:
 	var direction: Vector3 = Basis(Vector3.UP, forward_node.global_rotation.y) * Vector3(move_input.x, 0, move_input.y)
 
-	var target_vector: Vector3 = direction * max_speed
+	var target_vector: Vector3 = direction * (max_speed * _bonus_speed)
 	var horizontal_velocity: Vector3 = Vector3(_movement_velocity.x, 0, _movement_velocity.z)
 	
 	if move_input.is_zero_approx():
-		horizontal_velocity = horizontal_velocity.move_toward(Vector3.ZERO, delta * deceleration * _local_grip)
+		horizontal_velocity = horizontal_velocity.move_toward(Vector3.ZERO, delta * (deceleration + _bonus_deceleration) * _local_grip)
 	else:
-		horizontal_velocity = horizontal_velocity.move_toward(target_vector, delta * acceleration * _local_grip)
+		horizontal_velocity = horizontal_velocity.move_toward(target_vector, delta * (acceleration + _bonus_acceleration) * _local_grip)
 	
 	_movement_velocity.x = horizontal_velocity.x
 	_movement_velocity.z = horizontal_velocity.z
 
 func _external_forces(delta: float) -> void:
-	_external_force_velocity = _external_force_velocity.move_toward(Vector3.ZERO, delta * deceleration)
+	_external_force_velocity = _external_force_velocity.move_toward(Vector3.ZERO, delta * (deceleration + _bonus_deceleration))
 
 #endregion
 
@@ -64,6 +67,12 @@ func _external_forces(delta: float) -> void:
 
 func _on_grip_changed(value: float) -> void:
 	_local_grip = value
+
+func _on_stats_changed(stats: Dictionary) -> void:
+	var value: float = stats.get("speed", 0.0)
+	_bonus_speed = value
+	_bonus_acceleration = value * 0.25
+	_bonus_deceleration = value * 0.25
 
 #endregion
 
