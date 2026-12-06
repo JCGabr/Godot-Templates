@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dr0dup5pyr7cv"]
+
+[ext_resource type="Script" uid="uid://bc2fape620akw" path="res://player/inventory_module/ui/slot_ui.gd" id="1_7flpw"]
+
+[node name="SlotUI" type="Control" unique_id=1173137075]
+custom_minimum_size = Vector2(75, 75)
+custom_maximum_size = Vector2(75, 75)
+layout_mode = 3
+anchor_right = 0.087000005
+anchor_bottom = 0.15400001
+offset_right = -100.22401
+offset_bottom = -99.79201
+script = ExtResource("1_7flpw")
+
+[node name="Panel" type="Panel" parent="." unique_id=1417355202]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(50, 50)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1228301442]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Name" type="Label" parent="Panel/VBoxContainer" unique_id=1544336638]
+layout_mode = 2
+text = "Name"
+horizontal_alignment = 1
+
+[node name="Type" type="Label" parent="Panel/VBoxContainer" unique_id=1760623149]
+layout_mode = 2
+text = "Type"
+horizontal_alignment = 1

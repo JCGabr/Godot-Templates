@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://m7thsk4cbwqf"]
+
+[ext_resource type="Script" uid="uid://cmh2r6u74gl2j" path="res://player/inventory_module/ui/inventory_ui.gd" id="1_66eaj"]
+[ext_resource type="PackedScene" uid="uid://dr0dup5pyr7cv" path="res://player/inventory_module/ui/slot_ui.tscn" id="2_7sbgr"]
+
+[node name="InventoryUi" type="Control" unique_id=970547158 node_paths=PackedStringArray("container_slots")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_66eaj")
+slot_ui_scene = ExtResource("2_7sbgr")
+container_slots = NodePath("ContainerSlots")
+
+[node name="ContainerSlots" type="HBoxContainer" parent="." unique_id=1873192299]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.87700003
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.2960205
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+alignment = 1

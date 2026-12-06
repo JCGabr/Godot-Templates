@@ -47,7 +47,7 @@ func _jump() -> void:
 func _move(delta: float) -> void:
 	var direction: Vector3 = Basis(Vector3.UP, forward_node.global_rotation.y) * Vector3(move_input.x, 0, move_input.y)
 
-	var target_vector: Vector3 = direction * (max_speed * _bonus_speed)
+	var target_vector: Vector3 = direction * (max_speed + _bonus_speed)
 	var horizontal_velocity: Vector3 = Vector3(_movement_velocity.x, 0, _movement_velocity.z)
 	
 	if move_input.is_zero_approx():

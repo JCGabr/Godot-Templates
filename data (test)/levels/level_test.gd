@@ -11,8 +11,3 @@ func _spawn_player() -> void:
 		return
 	player = data.player.instantiate()
 	spawn.add_child(player)
-
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("w"):
-		player.get_node("Move").apply_force(Vector3(1,1,0),10)
-		

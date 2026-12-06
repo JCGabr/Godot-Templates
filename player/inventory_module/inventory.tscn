@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://xk5n2oeggbtd"]
+
+[ext_resource type="PackedScene" uid="uid://m7thsk4cbwqf" path="res://player/inventory_module/ui/inventory_ui.tscn" id="1_g4nvj"]
+[ext_resource type="Script" uid="uid://cb2ibusa85eyy" path="res://player/inventory_module/inventory_module.gd" id="1_q5tqd"]
+
+[node name="Inventory" type="CanvasLayer" unique_id=887766871]
+script = ExtResource("1_q5tqd")
+
+[node name="InventoryUi" parent="." unique_id=970547158 instance=ExtResource("1_g4nvj")]
+mouse_filter = 2
+
+[connection signal="inventory_initialized" from="." to="InventoryUi" method="_on_inventory_initialized"]
+[connection signal="slot_changed" from="." to="InventoryUi" method="_on_changed_slot"]

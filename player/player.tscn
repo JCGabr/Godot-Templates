@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://h4r1vo223a54" path="res://player/enviroment_module/enviroment_module.tscn" id="3_lrdw3"]
 [ext_resource type="PackedScene" uid="uid://bat41xy86r3ef" path="res://player/camera_module/camera_module.tscn" id="3_okbkg"]
 [ext_resource type="Script" uid="uid://blpigm84y3vjn" path="res://player/ability_module/ability_module.gd" id="5_qjkh3"]
+[ext_resource type="PackedScene" uid="uid://xk5n2oeggbtd" path="res://player/inventory_module/inventory.tscn" id="7_boad6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
 
@@ -40,5 +41,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.89208853, 0)
 script = ExtResource("5_qjkh3")
 input_buffer = NodePath("../InputBufferModule")
 player = NodePath("..")
+
+[node name="Inventory" parent="." unique_id=218129809 instance=ExtResource("7_boad6")]
 
 [connection signal="ground_grip_changed" from="EnviromentModule" to="MovementModule" method="_on_grip_changed"]
