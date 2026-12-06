@@ -1,7 +1,8 @@
 extends Node
+class_name MovementModule
 
 @export_group("Dependency")
-@export var input_buffer: InputBuffer
+@export var input_buffer: InputBufferModule
 
 @export_group("Character")
 @export var body: CharacterBody3D

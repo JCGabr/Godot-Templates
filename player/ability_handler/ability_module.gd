@@ -1,7 +1,7 @@
 extends Node
-class_name AbilityHandler
+class_name AbilityModule
 
-@export var input_buffer: InputBuffer
+@export var input_buffer: InputBufferModule
 @export var player: Player
 
 var max_abilities: int = 5
@@ -27,7 +27,7 @@ func set_ability(ability: Ability, index: int = -1) -> Ability:
 
 func _ready() -> void:
 	abilities.resize(max_abilities)
-	
+
 func _process(_delta: float) -> void:
 	for i in range(5):
 		var key: String = "%s" % [i+1]

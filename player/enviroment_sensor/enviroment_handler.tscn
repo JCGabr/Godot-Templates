@@ -5,7 +5,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_lrdw3"]
 size = Vector3(1, 0.25, 1)
 
-[node name="EnviromentHandler" type="ShapeCast3D" unique_id=510139609]
+[node name="EnviromentModule" type="ShapeCast3D" unique_id=510139609]
 shape = SubResource("BoxShape3D_lrdw3")
 target_position = Vector3(0, 0, 0)
 script = ExtResource("1_g24wp")

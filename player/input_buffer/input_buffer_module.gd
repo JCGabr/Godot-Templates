@@ -1,5 +1,5 @@
 extends Node
-class_name InputBuffer
+class_name InputBufferModule
 
 @export var buffer_max_time: float = 0.15 
 
