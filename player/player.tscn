@@ -14,7 +14,7 @@
 
 [node name="Player" type="CharacterBody3D" unique_id=1692311611 node_paths=PackedStringArray("modules")]
 script = ExtResource("1_g6k8r")
-modules = [NodePath("InputBufferModule"), NodePath("MovementModule"), NodePath("CameraModule"), NodePath("EnviromentModule"), NodePath("AbilityModule")]
+modules = [NodePath("InputBufferModule"), NodePath("MovementModule"), NodePath("CameraModule"), NodePath("EnviromentModule"), NodePath("AbilityModule"), NodePath("InventoryModule")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=485520564]
 shape = SubResource("CapsuleShape3D_kqu6x")
@@ -42,6 +42,6 @@ script = ExtResource("5_qjkh3")
 input_buffer = NodePath("../InputBufferModule")
 player = NodePath("..")
 
-[node name="Inventory" parent="." unique_id=218129809 instance=ExtResource("7_boad6")]
+[node name="InventoryModule" parent="." unique_id=218129809 instance=ExtResource("7_boad6")]
 
 [connection signal="ground_grip_changed" from="EnviromentModule" to="MovementModule" method="_on_grip_changed"]

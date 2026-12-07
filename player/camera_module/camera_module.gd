@@ -65,7 +65,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_target_length = clamp(_target_length, min_arm_length, max_arm_length)
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_cancel"):
+	if Input.is_action_just_pressed("i"):
 		_toggle_mouse()
 	
 	if not is_mouse_capture:
