@@ -6,7 +6,8 @@
 [node name="Inventory" type="CanvasLayer" unique_id=887766871]
 script = ExtResource("1_q5tqd")
 
-[node name="InventoryUi" parent="." unique_id=970547158 instance=ExtResource("1_g4nvj")]
+[node name="InventoryUi" parent="." unique_id=970547158 node_paths=PackedStringArray("module") instance=ExtResource("1_g4nvj")]
+module = NodePath("..")
 
 [connection signal="inventory_initialized" from="." to="InventoryUi" method="_on_inventory_initialized"]
 [connection signal="slot_changed" from="." to="InventoryUi" method="_on_changed_slot"]

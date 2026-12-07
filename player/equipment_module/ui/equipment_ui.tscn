@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://by8giasyh552o"]
+
+[ext_resource type="Script" uid="uid://cyrblwelk6cim" path="res://player/equipment_module/ui/equipment_ui.gd" id="2_dqfyc"]
+[ext_resource type="PackedScene" uid="uid://c5t61tfe0pk5x" path="res://player/equipment_module/ui/slot_equipment_ui.tscn" id="2_jflno"]
+
+[node name="EquipmentUi" type="Control" unique_id=1966547667 node_paths=PackedStringArray("container_slots")]
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 164.0
+grow_vertical = 2
+script = ExtResource("2_dqfyc")
+slot_ui_scene = ExtResource("2_jflno")
+container_slots = NodePath("MarginContainer/EquipmentContainer")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2036566628]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="EquipmentContainer" type="VBoxContainer" parent="MarginContainer" unique_id=255585733]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1

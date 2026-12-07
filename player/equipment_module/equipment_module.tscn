@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dydfqhu7ggth1"]
+
+[ext_resource type="PackedScene" uid="uid://by8giasyh552o" path="res://player/equipment_module/ui/equipment_ui.tscn" id="1_3ts2b"]
+[ext_resource type="Script" uid="uid://jdkis7jx5jsh" path="res://player/equipment_module/equipment_module.gd" id="1_my078"]
+
+[node name="EquipmentModule" type="CanvasLayer" unique_id=1004455824]
+script = ExtResource("1_my078")
+
+[node name="EquipmentUi" parent="." unique_id=1966547667 node_paths=PackedStringArray("module") instance=ExtResource("1_3ts2b")]
+visible = false
+module = NodePath("..")
+
+[connection signal="inventory_initialized" from="." to="EquipmentUi" method="_on_inventory_initialized"]
+[connection signal="slot_changed" from="." to="EquipmentUi" method="_on_changed_slot"]

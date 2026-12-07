@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c5t61tfe0pk5x"]
+
+[ext_resource type="PackedScene" uid="uid://dr0dup5pyr7cv" path="res://player/inventory_module/ui/slot_ui.tscn" id="1_74jmb"]
+[ext_resource type="Script" uid="uid://ckd8m1o1ik4e1" path="res://player/equipment_module/ui/equipment_slot_ui.gd" id="2_v4fp0"]
+
+[node name="SlotUI" unique_id=1173137075 instance=ExtResource("1_74jmb")]
+script = ExtResource("2_v4fp0")

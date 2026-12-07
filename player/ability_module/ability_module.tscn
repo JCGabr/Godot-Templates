@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b55n5q3k7e8au"]
+
+[ext_resource type="Script" uid="uid://blpigm84y3vjn" path="res://player/ability_module/ability_module.gd" id="1_ivdbd"]
+[ext_resource type="PackedScene" uid="uid://bxckr67t3xglr" path="res://player/ability_module/ui/ability_ui.tscn" id="2_cjw6t"]
+[ext_resource type="PackedScene" uid="uid://bjytc6oeu1bvm" path="res://player/ability_module/ui/slot_ability_ui.tscn" id="3_cjw6t"]
+
+[node name="AbilityModule" type="CanvasLayer" unique_id=9479125]
+script = ExtResource("1_ivdbd")
+
+[node name="AbilityUi" parent="." unique_id=538360498 node_paths=PackedStringArray("module") instance=ExtResource("2_cjw6t")]
+visible = false
+offset_left = -0.5440674
+offset_right = -1.0
+grow_horizontal = 1
+grow_vertical = 1
+module = NodePath("..")
+slot_ui_scene = ExtResource("3_cjw6t")
+
+[connection signal="inventory_initialized" from="." to="AbilityUi" method="_on_inventory_initialized"]
+[connection signal="slot_changed" from="." to="AbilityUi" method="_on_changed_slot"]

@@ -8,7 +8,7 @@ signal slot_changed(new_item: Item, index: int)
 @export var max_slots_inventory: int = 5
 
 func add_item(item: Item) -> bool:
-	var index := inventory.find(null)
+	var index : int = inventory.find(null)
 	if index == -1:
 		return false
 	inventory[index] = item
@@ -35,3 +35,20 @@ func swap_items(from_index: int, to_index: int) -> void:
 func _ready() -> void:
 	inventory.resize(max_slots_inventory)
 	inventory_initialized.emit(max_slots_inventory)
+
+func get_item(index: int) -> Item:
+	if index < 0 or index >= inventory.size():
+		return null
+	return inventory[index]
+
+func can_set_item(_item: Item, index: int) -> bool:
+	return index >= 0 and index < inventory.size()
+
+func set_item(item: Item, index: int) -> void:
+	if not can_set_item(item, index):
+		return
+	inventory[index] = item
+	slot_changed.emit(item, index)
+
+func get_slot_count() -> int:
+	return inventory.size()

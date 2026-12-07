@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bxckr67t3xglr"]
+
+[ext_resource type="Script" uid="uid://by47rbdh1ykr1" path="res://player/ability_module/ui/ability_ui.gd" id="1_v82ui"]
+
+[node name="AbilityUi" type="Control" unique_id=538360498 node_paths=PackedStringArray("container_slots")]
+layout_mode = 3
+anchor_left = 0.87200004
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.45593262
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("1_v82ui")
+container_slots = NodePath("MarginContainer/AbilityContainer")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1755904731]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="AbilityContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1179250760]
+layout_mode = 2
+alignment = 1

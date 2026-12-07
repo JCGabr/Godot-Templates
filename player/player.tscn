@@ -5,8 +5,9 @@
 [ext_resource type="Script" uid="uid://dhak4xvaybg30" path="res://player/input_buffer_module/input_buffer_module.gd" id="1_yw30f"]
 [ext_resource type="PackedScene" uid="uid://h4r1vo223a54" path="res://player/enviroment_module/enviroment_module.tscn" id="3_lrdw3"]
 [ext_resource type="PackedScene" uid="uid://bat41xy86r3ef" path="res://player/camera_module/camera_module.tscn" id="3_okbkg"]
-[ext_resource type="Script" uid="uid://blpigm84y3vjn" path="res://player/ability_module/ability_module.gd" id="5_qjkh3"]
 [ext_resource type="PackedScene" uid="uid://xk5n2oeggbtd" path="res://player/inventory_module/inventory.tscn" id="7_boad6"]
+[ext_resource type="PackedScene" uid="uid://b55n5q3k7e8au" path="res://player/ability_module/ability_module.tscn" id="8_hg6s5"]
+[ext_resource type="PackedScene" uid="uid://dydfqhu7ggth1" path="res://player/equipment_module/equipment_module.tscn" id="8_rgyib"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
 
@@ -14,7 +15,7 @@
 
 [node name="Player" type="CharacterBody3D" unique_id=1692311611 node_paths=PackedStringArray("modules")]
 script = ExtResource("1_g6k8r")
-modules = [NodePath("InputBufferModule"), NodePath("MovementModule"), NodePath("CameraModule"), NodePath("EnviromentModule"), NodePath("AbilityModule"), NodePath("InventoryModule")]
+modules = [NodePath("InputBufferModule"), NodePath("MovementModule"), NodePath("CameraModule"), NodePath("EnviromentModule"), null, NodePath("InventoryModule"), NodePath("EquipmentModule")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=485520564]
 shape = SubResource("CapsuleShape3D_kqu6x")
@@ -37,11 +38,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 [node name="EnviromentModule" parent="." unique_id=510139609 instance=ExtResource("3_lrdw3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.89208853, 0)
 
-[node name="AbilityModule" type="Node" parent="." unique_id=996179008 node_paths=PackedStringArray("input_buffer", "player")]
-script = ExtResource("5_qjkh3")
+[node name="InventoryModule" parent="." unique_id=218129809 instance=ExtResource("7_boad6")]
+
+[node name="EquipmentModule" parent="." unique_id=1004455824 instance=ExtResource("8_rgyib")]
+
+[node name="AbilityModule" parent="." unique_id=9479125 node_paths=PackedStringArray("input_buffer", "player") instance=ExtResource("8_hg6s5")]
 input_buffer = NodePath("../InputBufferModule")
 player = NodePath("..")
-
-[node name="InventoryModule" parent="." unique_id=218129809 instance=ExtResource("7_boad6")]
 
 [connection signal="ground_grip_changed" from="EnviromentModule" to="MovementModule" method="_on_grip_changed"]
