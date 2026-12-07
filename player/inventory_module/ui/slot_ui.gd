@@ -8,12 +8,16 @@ signal item_dropped(from_index: int, to_index: int)
 var item: Item
 var index: int = -1
 
-func _get_drag_data(_at_position: Vector2) -> Variant:
+func _get_drag_data(at_position: Vector2) -> Variant:
 	if item == null:
 		return null
-	var preview := Label.new()
-	preview.text = item.id
-	set_drag_preview(preview)
+	var preview: Control = self.duplicate()
+	preview.position = -at_position
+	
+	var container: Control = Control.new()
+	container.add_child(preview)
+	
+	set_drag_preview(container)
 	return {"from_index": index}
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:

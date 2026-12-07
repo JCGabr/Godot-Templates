@@ -8,9 +8,9 @@ custom_maximum_size = Vector2(75, 75)
 layout_mode = 3
 anchor_right = 0.065000005
 anchor_bottom = 0.116000004
-offset_right = -74.880005
-offset_bottom = -75.168
-mouse_filter = 1
+offset_right = 0.11999512
+offset_bottom = -0.16799927
+pivot_offset = Vector2(38, 38)
 script = ExtResource("1_7flpw")
 name_label = NodePath("Panel/VBoxContainer/Name")
 type_label = NodePath("Panel/VBoxContainer/Type")
@@ -20,9 +20,14 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 0.02943353
+offset_top = -0.028323827
+offset_right = 0.029434204
+offset_bottom = -0.028320313
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(50, 50)
+rotation = -0.00075499254
+pivot_offset = Vector2(38, 38)
 mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1228301442]
@@ -32,6 +37,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(38, 38)
 mouse_filter = 2
 alignment = 1
 
